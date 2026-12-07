@@ -2,50 +2,40 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>MAX SPATIAL CRAFT — 3D Design & Digital Studio</title>
-<meta name="description" content="Modele 3D na zamówienie, strony internetowe, social media. Studio z przyszłości.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>MAX SPATIAL CRAFT — druk 3D i strony WWW, Myślenice</title>
+<meta name="description" content="Druk i modele 3D na zamówienie, strony internetowe i social media — jednoosobowa pracownia MAX SPATIAL CRAFT z Myślenic.">
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/shop.css">
-<link rel="shortcut icon" href="./assets/img/logo2.png" type="image/x-icon">
-<link rel="shortcut icon" href="./assets/img/logo2.png" type="image/x-icon">
-
+<link rel="icon" href="./assets/img/logo2.png" type="image/png">
 </head>
 <body>
-<div class="cursor" id="cur"></div>
-<div class="cursor-f" id="curf"></div>
-
-<!-- NAV -->
-<nav class="nav" id="nav">
-  <a href="index.html" class="nav-logo"><span class="logo-mark">MSC</span><span class="logo-sub">MAX SPATIAL CRAFT</span></a>
+<a class="skip-link" href="#main">Przejdź do treści</a>
+<div class="cursor" id="cur" aria-hidden="true"></div><div class="cursor-f" id="curf" aria-hidden="true"></div>
+<nav class="nav" id="nav" aria-label="Główna nawigacja">
+  <a href="index.html" class="nav-logo" aria-label="MAX SPATIAL CRAFT — strona główna"><span class="logo-mark" aria-hidden="true">MSC</span><span class="logo-sub">MAX SPATIAL CRAFT</span></a>
   <div class="nav-links">
-    <a href="index.html" class="nav-link">Home</a>
-    <a href="services.html" class="nav-link">Usługi</a>
-    <a href="portfolio.html" class="nav-link">Portfolio</a>
-    <a href="shop.html" class="nav-link">Sklep 3D</a>
-    <a href="blog.html" class="nav-link">Blog</a>
-    <a href="social.html" class="nav-link">Social</a>
-    <a href="#contact" class="nav-cta">Kontakt →</a>
+    <a href="index.html" class="nav-link">Home</a><a href="services.html" class="nav-link">Usługi</a>
+    <a href="portfolio.html" class="nav-link">Portfolio</a><a href="shop.html" class="nav-link">Sklep 3D</a>
+    <a href="blog.html" class="nav-link">Blog</a><a href="social.html" class="nav-link">Social</a>
+    <a href="index.html#contact" class="nav-cta">Kontakt →</a>
   </div>
-  <button class="hamburger" id="hbg" aria-label="Menu"><span></span><span></span><span></span></button>
+  <button type="button" class="hamburger" id="hbg" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
 </nav>
-<div class="mob-menu" id="mob">
-  <a href="index.html" class="mob-link">Home</a>
-  <a href="services.html" class="mob-link">Usługi</a>
-  <a href="portfolio.html" class="mob-link">Portfolio</a>
-  <a href="shop.html" class="mob-link">Sklep 3D</a>
-  <a href="blog.html" class="mob-link">Blog</a>
-  <a href="social.html" class="mob-link">Social</a>
-  <a href="#contact" class="mob-link">Kontakt</a>
-</div>
+<nav class="mob-menu" id="mob" aria-label="Menu mobilne">
+  <a href="index.html" class="mob-link">Home</a><a href="services.html" class="mob-link">Usługi</a>
+  <a href="portfolio.html" class="mob-link">Portfolio</a><a href="shop.html" class="mob-link">Sklep 3D</a>
+  <a href="blog.html" class="mob-link">Blog</a><a href="social.html" class="mob-link">Social</a>
+  <a href="index.html#contact" class="mob-link">Kontakt</a>
+</nav>
+<main id="main">
 
 <!-- HERO -->
 <section class="hero">
   <div class="hero-grid"></div>
   <div class="hero-glow"></div>
   <div class="hero-content">
-    <div class="hero-eye"><span class="hero-dot"></span>Studio kreatywne — Polska</div>
+    <div class="hero-eye"><span class="hero-dot" aria-hidden="true"></span>Jednoosobowa pracownia — Myślenice</div>
     <h1 class="hero-h1">
       <span class="hl">PRZESTRZEŃ</span>
       <span class="hl y">MIĘDZY</span>
@@ -53,11 +43,11 @@
     </h1>
     <p class="hero-p">Modele 3D na zamówienie. Strony internetowe nowej generacji.<br>Social media, które budują marki.</p>
     <div class="hero-acts">
-      <a href="services.html" class="btn btn-acc">Nasze usługi</a>
-      <a href="portfolio.html" class="btn btn-out">Portfolio →</a>
+      <a href="services.html" class="btn btn-acc">Zobacz usługi</a>
+      <a href="portfolio.html" class="btn btn-out">Zobacz portfolio →</a>
     </div>
   </div>
-  <div class="hero-cube-wrap">
+  <div class="hero-cube-wrap" aria-hidden="true">
     <div class="cube">
       <div class="cf fr"></div><div class="cf bk"></div><div class="cf lt"></div>
       <div class="cf rt"></div><div class="cf tp"></div><div class="cf bt"></div>
@@ -65,48 +55,46 @@
     <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
   </div>
   <div class="hero-stats">
-<div class="hero-stats">
-  <div class="stat"><div class="stat-n">30+</div><div class="stat-l">Projektów 3D</div></div>
-  <div class="stat"><div class="stat-n">3+</div><div class="stat-l">Stron WWW</div></div>
-  <div class="stat"><div class="stat-n">24h</div><div class="stat-l">Czas odpowiedzi</div></div>
-</div>
+  <div class="stat"><div class="stat-n">FDM</div><div class="stat-l">Druk 3D z PLA</div></div>
+  <div class="stat"><div class="stat-n">1:1</div><div class="stat-l">Bezpośredni kontakt z twórcą</div></div>
+  <div class="stat"><div class="stat-n">PL</div><div class="stat-l">Pracownia w Myślenicach</div></div>
   </div>
-  <div class="scroll-ind"><div class="scroll-line"></div><span>scroll</span></div>
+  <div class="scroll-ind" aria-hidden="true"><div class="scroll-line"></div><span>scroll</span></div>
 </section>
 
 <!-- SERVICES -->
 <section class="home-services">
   <div class="sec-hdr">
-    <div class="sec-hdr-left rv"><div class="sec-label">// Usługi</div><h2 class="sec-title">Co robimy<br><em>najlepiej</em></h2></div>
-    <a href="services.html" class="sec-more rv rv-2">Zobacz wszystkie →</a>
+    <div class="sec-hdr-left rv"><div class="sec-label">// Usługi</div><h2 class="sec-title">W czym<br><em>pomagam</em></h2></div>
+    <a href="services.html" class="sec-more rv rv-2">Wszystkie usługi →</a>
   </div>
   <div class="svcs-grid">
     <a href="services.html#modeling" class="svc-card rv">
       <div class="svc-top">
-        <div class="svc-ico"><svg viewBox="0 0 40 40" fill="none"><path d="M20 4L36 13V27L20 36L4 27V13L20 4Z" stroke="currentColor" stroke-width="1.5"/><path d="M20 4V36M4 13L36 13M4 27L36 27" stroke="currentColor" stroke-width=".8" opacity=".4"/></svg></div>
-        <div class="svc-n">01</div>
+        <div class="svc-ico" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 4L36 13V27L20 36L4 27V13L20 4Z" stroke="currentColor" stroke-width="1.5"/><path d="M20 4V36M4 13L36 13M4 27L36 27" stroke="currentColor" stroke-width=".8" opacity=".4"/></svg></div>
+        <div class="svc-n" aria-hidden="true">01</div>
       </div>
       <h3 class="svc-title">Modele 3D<br>na zamówienie</h3>
       <p class="svc-desc">Od konceptu do gotowego pliku. Produkty, dekoracje, części techniczne — każdy projekt unikalny.</p>
-      <div class="svc-arr">→</div>
+      <div class="svc-arr" aria-hidden="true">→</div>
     </a>
     <a href="services.html#webdev" class="svc-card feat rv rv-1">
       <div class="svc-top">
-        <div class="svc-ico"><svg viewBox="0 0 40 40" fill="none"><rect x="4" y="8" width="32" height="24" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M14 18L10 22L14 26M26 18L30 22L26 26M22 15L18 29" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-        <div class="svc-n">02</div>
+        <div class="svc-ico" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><rect x="4" y="8" width="32" height="24" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M14 18L10 22L14 26M26 18L30 22L26 26M22 15L18 29" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="svc-n" aria-hidden="true">02</div>
       </div>
       <h3 class="svc-title">Strony WWW<br>na zamówienie</h3>
       <p class="svc-desc">Nowoczesne, szybkie, zoptymalizowane pod SEO. Bez szablonów — tylko kod pisany od zera dla Twojej marki.</p>
-      <div class="svc-arr">→</div>
+      <div class="svc-arr" aria-hidden="true">→</div>
     </a>
     <a href="services.html#social" class="svc-card rv rv-2">
       <div class="svc-top">
-        <div class="svc-ico"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="32" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="28" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="32" cy="28" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M11 13.5L16 17M24 17L29 13.5M11 26.5L16 23M24 23L29 26.5" stroke="currentColor" stroke-width="1"/></svg></div>
-        <div class="svc-n">03</div>
+        <div class="svc-ico" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="32" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="28" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="32" cy="28" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M11 13.5L16 17M24 17L29 13.5M11 26.5L16 23M24 23L29 26.5" stroke="currentColor" stroke-width="1"/></svg></div>
+        <div class="svc-n" aria-hidden="true">03</div>
       </div>
       <h3 class="svc-title">Social Media<br>Management</h3>
       <p class="svc-desc">Strategia, content, harmonogram, analityka. Twoja marka rośnie — Ty zajmujesz się biznesem.</p>
-      <div class="svc-arr">→</div>
+      <div class="svc-arr" aria-hidden="true">→</div>
     </a>
   </div>
 </section>
@@ -120,27 +108,27 @@
   <div class="port-grid">
     <a href="portfolio.html" class="port-card pc-rest rv">
       <div class="port-visual">
-        <div class="port-bg"><img src="./assets/img/IMG_9153.JPG" style="width: 800px;" style="height: auto;" alt=""></div>
+        <div class="port-bg"><img src="./assets/img/IMG_9153.JPG" style="width:100%;height:auto;" alt="Czarne serwetniki z logo pizzerii ZIO wydrukowane w 3D, z trójkątem w barwach Włoch" loading="lazy"></div>
         <div class="port-overlay"></div>
       </div>
       <div class="port-info">
         <div class="port-cat">Restauracja / Gastronomia</div>
-        <div class="port-name">Zio pizza myslenice</div>
+        <h3 class="port-name">Zio Pizza Myślenice</h3>
         <div class="port-sub">Przyprawnik / Serwetnik</div>
       </div>
-      <div class="port-link">Zobacz →</div>
+      <div class="port-link" aria-hidden="true">Zobacz →</div>
     </a>
     <a href="portfolio.html" class="port-card pc-shop rv rv-1">
       <div class="port-visual">
-        <img src="./assets/img/Zrzut ekranu 2026-05-12 214357.png" height="400" width="900" alt="">
+        <img src="./assets/img/Zrzut ekranu 2026-05-12 214357.png" height="400" width="900" alt="Zrzut ekranu strony internetowej CNTI Myślenice" loading="lazy">
         <div class="port-overlay"></div>
       </div>
       <div class="port-info">
-        <div class="port-cat">E-commerce / Sklep</div>
-        <div class="port-name">cnti-myslenice</div>
-        <div class="port-sub">Sklep internetowy, portfolio online</div>
+        <div class="port-cat">Strona WWW / Firma usługowa</div>
+        <h3 class="port-name">CNTI Myślenice</h3>
+        <div class="port-sub">Strona firmowa z portfolio i formularzem kontaktowym</div>
       </div>
-      <div class="port-link">Zobacz →</div>
+      <div class="port-link" aria-hidden="true">Zobacz →</div>
     </a>
   </div>
 </section>
@@ -148,119 +136,125 @@
 <!-- SHOP PREVIEW -->
 <section class="home-shop">
   <div class="sec-hdr">
-    <div class="sec-hdr-left rv"><div class="sec-label">// Sklep 3D</div><h2 class="sec-title">SKLEP 3D<br><em>gotowych modeli</em></h2></div>
-    <a href="shop.html" class="sec-more rv rv-2">Sklep →</a>
+    <div class="sec-hdr-left rv"><div class="sec-label">// Sklep 3D</div><h2 class="sec-title">SKLEP 3D<br><em>gotowe wydruki</em></h2></div>
+    <a href="shop.html" class="sec-more rv rv-2">Przejdź do sklepu →</a>
   </div>
   <div class="prods-grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;">
-
-    <div class="prod-card rv rv-1">
-      <div class="prod-vis pv-b" style="height:260px;">
-        <img src="./assets/img/26cd727b-b566-4ad0-a751-96924214f124.jpeg" style="width:100%;height:100%;object-fit:cover;" alt="Stojak na słuchawki">
-        <div class="prod-badge nb">Nowy</div>
-      </div>
-      <div class="prod-info">
-        <div class="prod-cat">Organizer / Biurko</div>
-        <div class="prod-name">Stojak na słuchawki — Różne kolory</div>
-        <div class="prod-options">
-          <div class="prod-option-group">
-            <label class="prod-option-label">Kolor</label>
-            <div class="prod-colors" id="h1Colors">
-              <button class="color-btn active" data-color="Biały" style="background:#f0f0f0;border:1px solid #444;" title="Biały"></button>
-              <button class="color-btn" data-color="Czarny" style="background:#1a1a1a;" title="Czarny"></button>
-              <button class="color-btn" data-color="Czerwony" style="background:#cc2222;" title="Czerwony"></button>
-              <button class="color-btn" data-color="Zielony" style="background:#2d8c4e;" title="Zielony"></button>
-              <button class="color-btn" data-color="Niebieski" style="background:#2d5fa8;" title="Niebieski"></button>
-              <button class="color-btn marble" data-color="Marble" title="Marble"></button>
-            </div>
-          </div>
+  <article class="prod-card rv rv-1" data-cat="organizer biuro" data-product="stojak-sluchawki" aria-labelledby="h1-name">
+    <div class="prod-vis pv-b" style="height:260px;"><img src="./assets/img/26cd727b-b566-4ad0-a751-96924214f124.jpeg" style="width:100%;height:100%;object-fit:cover;" alt="Biały, marmurkowy stojak na słuchawki z wydruku 3D z zawieszonymi czarnymi słuchawkami" loading="lazy" decoding="async"></div>
+    <div class="prod-info">
+      <div class="prod-cat">Organizer / Biurko</div>
+      <h3 class="prod-name" id="h1-name">Stojak na słuchawki</h3>
+      <div class="prod-options">
+        <div class="prod-option-group" role="group" aria-labelledby="h1-cl">
+          <span class="prod-option-label" id="h1-cl">Kolor</span>
+          <div class="prod-colors"><button type="button" class="color-btn" data-color="Biały" aria-pressed="false" aria-label="Kolor: biały" style="background:#f0f0f0;border:1px solid #444;"></button><button type="button" class="color-btn" data-color="Czarny" aria-pressed="false" aria-label="Kolor: czarny" style="background:#1a1a1a;"></button><button type="button" class="color-btn" data-color="Czerwony" aria-pressed="false" aria-label="Kolor: czerwony" style="background:#cc2222;"></button><button type="button" class="color-btn" data-color="Zielony" aria-pressed="false" aria-label="Kolor: zielony" style="background:#2d8c4e;"></button><button type="button" class="color-btn" data-color="Niebieski" aria-pressed="false" aria-label="Kolor: niebieski" style="background:#2d5fa8;"></button><button type="button" class="color-btn marble" data-color="Marble" aria-pressed="false" aria-label="Kolor: marmurkowy (Marble)"></button></div>
         </div>
-        <div class="prod-row" style="margin-top:14px;">
-          <span class="prod-price">40 zł</span>
-          <button class="prod-btn-add" onclick="addProduct('h1')">Do koszyka →</button>
+        <div class="prod-option-group" role="group" aria-labelledby="h1-sl">
+          <span class="prod-option-label" id="h1-sl">Rozmiar</span>
+          <div class="prod-sizes"><button type="button" class="size-btn" data-size="M" aria-pressed="false">M — 40 zł</button></div>
         </div>
       </div>
+      <div class="prod-row" style="margin-top:14px;">
+        <span class="prod-price" aria-live="polite">40 zł</span>
+        <button type="button" class="prod-btn-add" data-add aria-label="Dodaj do koszyka: Stojak na słuchawki">Dodaj do koszyka</button>
+      </div>
+      <details class="prod-safety">
+        <summary>Informacje o produkcie i bezpieczeństwie</summary>
+        <p><strong>Producent:</strong> Maksymilian Małota (MAX SPATIAL CRAFT), ul. Mikołaja Reja 5b, 32-400 Myślenice, <a href="mailto:maxspatialcraft@gmail.com">maxspatialcraft@gmail.com</a></p>
+        <p><strong>Produkt:</strong> Stojak na słuchawki — wydruk 3D z tworzywa PLA, wariant wg wybranego koloru i rozmiaru. Kolor gotowego wydruku może nieznacznie różnić się od zdjęcia.</p>
+        <ul>
+          <li>Nie jest zabawką. Przechowuj z dala od małych dzieci.</li>
+          <li>Nie jest przeznaczony do kontaktu z żywnością.</li>
+          <li>PLA mięknie w temperaturze ok. 55–60°C — nie zostawiaj w nagrzanym samochodzie, na słońcu, przy grzejniku ani w zmywarce.</li>
+          <li>Ustaw na stabilnej, płaskiej powierzchni; nie przekraczaj obciążenia jednymi słuchawkami.</li>
+          <li>Czyść suchą lub lekko wilgotną ściereczką, bez rozpuszczalników.</li>
+        </ul>
+      </details>
     </div>
-
-    <div class="prod-card rv rv-2">
-      <div class="prod-vis pv-b" style="height:260px;">
-        <img src="./assets/img/IMG_9127.JPG" style="width:100%;height:100%;object-fit:cover;" alt="Stojak grecki">
-        <div class="prod-badge nb">Nowy</div>
-      </div>
-      <div class="prod-info">
-        <div class="prod-cat">Organizer / Biurko</div>
-        <div class="prod-name">Stojak na słóchawki grecki — Różne kolory</div>
-        <div class="prod-options">
-          <div class="prod-option-group">
-            <label class="prod-option-label">Kolor</label>
-            <div class="prod-colors" id="h2Colors">
-              <button class="color-btn active" data-color="Biały" style="background:#f0f0f0;border:1px solid #444;" title="Biały"></button>
-              <button class="color-btn" data-color="Czarny" style="background:#1a1a1a;" title="Czarny"></button>
-              <button class="color-btn" data-color="Czerwony" style="background:#cc2222;" title="Czerwony"></button>
-              <button class="color-btn" data-color="Zielony" style="background:#2d8c4e;" title="Zielony"></button>
-              <button class="color-btn" data-color="Niebieski" style="background:#2d5fa8;" title="Niebieski"></button>
-              <button class="color-btn marble" data-color="Marble" title="Marble"></button>
-            </div>
-          </div>
+  </article>
+  <article class="prod-card rv rv-2" data-cat="organizer biuro" data-product="stojak-grecki" aria-labelledby="h2-name">
+    <div class="prod-vis pv-b" style="height:260px;"><img src="./assets/img/IMG_9127.JPG" style="width:100%;height:100%;object-fit:cover;" alt="Biały stojak w kształcie greckiej kolumny jońskiej podczas wydruku na drukarce 3D" loading="lazy" decoding="async"></div>
+    <div class="prod-info">
+      <div class="prod-cat">Organizer / Biurko</div>
+      <h3 class="prod-name" id="h2-name">Stojak na słuchawki grecki</h3>
+      <div class="prod-options">
+        <div class="prod-option-group" role="group" aria-labelledby="h2-cl">
+          <span class="prod-option-label" id="h2-cl">Kolor</span>
+          <div class="prod-colors"><button type="button" class="color-btn" data-color="Biały" aria-pressed="false" aria-label="Kolor: biały" style="background:#f0f0f0;border:1px solid #444;"></button><button type="button" class="color-btn" data-color="Czarny" aria-pressed="false" aria-label="Kolor: czarny" style="background:#1a1a1a;"></button><button type="button" class="color-btn" data-color="Czerwony" aria-pressed="false" aria-label="Kolor: czerwony" style="background:#cc2222;"></button><button type="button" class="color-btn" data-color="Zielony" aria-pressed="false" aria-label="Kolor: zielony" style="background:#2d8c4e;"></button><button type="button" class="color-btn" data-color="Niebieski" aria-pressed="false" aria-label="Kolor: niebieski" style="background:#2d5fa8;"></button><button type="button" class="color-btn marble" data-color="Marble" aria-pressed="false" aria-label="Kolor: marmurkowy (Marble)"></button></div>
         </div>
-        <div class="prod-row" style="margin-top:14px;">
-          <span class="prod-price">50 zł</span>
-          <button class="prod-btn-add" onclick="addProduct('h2')">Do koszyka →</button>
+        <div class="prod-option-group" role="group" aria-labelledby="h2-sl">
+          <span class="prod-option-label" id="h2-sl">Rozmiar</span>
+          <div class="prod-sizes"><button type="button" class="size-btn" data-size="M" aria-pressed="false">M — 50 zł</button></div>
         </div>
       </div>
+      <div class="prod-row" style="margin-top:14px;">
+        <span class="prod-price" aria-live="polite">50 zł</span>
+        <button type="button" class="prod-btn-add" data-add aria-label="Dodaj do koszyka: Stojak na słuchawki grecki">Dodaj do koszyka</button>
+      </div>
+      <details class="prod-safety">
+        <summary>Informacje o produkcie i bezpieczeństwie</summary>
+        <p><strong>Producent:</strong> Maksymilian Małota (MAX SPATIAL CRAFT), ul. Mikołaja Reja 5b, 32-400 Myślenice, <a href="mailto:maxspatialcraft@gmail.com">maxspatialcraft@gmail.com</a></p>
+        <p><strong>Produkt:</strong> Stojak na słuchawki grecki — wydruk 3D z tworzywa PLA, wariant wg wybranego koloru i rozmiaru. Kolor gotowego wydruku może nieznacznie różnić się od zdjęcia.</p>
+        <ul>
+          <li>Nie jest zabawką. Przechowuj z dala od małych dzieci.</li>
+          <li>Nie jest przeznaczony do kontaktu z żywnością.</li>
+          <li>PLA mięknie w temperaturze ok. 55–60°C — nie zostawiaj w nagrzanym samochodzie, na słońcu, przy grzejniku ani w zmywarce.</li>
+          <li>Ustaw na stabilnej, płaskiej powierzchni; nie przekraczaj obciążenia jednymi słuchawkami.</li>
+          <li>Czyść suchą lub lekko wilgotną ściereczką, bez rozpuszczalników.</li>
+        </ul>
+      </details>
     </div>
-
-    <div class="prod-card rv rv-3">
-      <div class="prod-vis pv-b" style="height:260px;">
-        <img src="./assets/img/IMG_9114.JPG" style="width:100%;height:100%;object-fit:cover;" alt="Wazon">
-        <div class="prod-badge nb">Nowy</div>
-      </div>
-      <div class="prod-info">
-        <div class="prod-cat">HOME / garden</div>
-        <div class="prod-name">Wazon — Różne kolory i wielkości</div>
-        <div class="prod-options">
-          <div class="prod-option-group">
-            <label class="prod-option-label">Kolor</label>
-            <div class="prod-colors" id="h3Colors">
-              <button class="color-btn active" data-color="Biały" style="background:#f0f0f0;border:1px solid #444;" title="Biały"></button>
-              <button class="color-btn" data-color="Czarny" style="background:#1a1a1a;" title="Czarny"></button>
-              <button class="color-btn" data-color="Czerwony" style="background:#cc2222;" title="Czerwony"></button>
-              <button class="color-btn" data-color="Zielony" style="background:#2d8c4e;" title="Zielony"></button>
-              <button class="color-btn" data-color="Niebieski" style="background:#2d5fa8;" title="Niebieski"></button>
-              <button class="color-btn marble" data-color="Marble" title="Marble"></button>
-            </div>
-          </div>
-          <div class="prod-option-group">
-            <label class="prod-option-label">Rozmiar</label>
-            <div class="prod-sizes" id="h3Sizes">
-              <button class="size-btn active" data-size="S" data-price="40">S — 40 zł</button>
-              <button class="size-btn" data-size="M" data-price="48">M — 48 zł</button>
-              <button class="size-btn" data-size="L" data-price="55">L — 55 zł</button>
-            </div>
-          </div>
+  </article>
+  <article class="prod-card rv rv-3" data-cat="dekoracja" data-product="wazon" aria-labelledby="h3-name">
+    <div class="prod-vis pv-b" style="height:260px;"><img src="./assets/img/IMG_9114.JPG" style="width:100%;height:100%;object-fit:cover;" alt="Czerwony wazon z wydruku 3D o falistej, geometrycznej formie, z gałązką o zielonych liściach" loading="lazy" decoding="async"></div>
+    <div class="prod-info">
+      <div class="prod-cat">Dom / Dekoracja</div>
+      <h3 class="prod-name" id="h3-name">Wazon</h3>
+      <div class="prod-options">
+        <div class="prod-option-group" role="group" aria-labelledby="h3-cl">
+          <span class="prod-option-label" id="h3-cl">Kolor</span>
+          <div class="prod-colors"><button type="button" class="color-btn" data-color="Biały" aria-pressed="false" aria-label="Kolor: biały" style="background:#f0f0f0;border:1px solid #444;"></button><button type="button" class="color-btn" data-color="Czarny" aria-pressed="false" aria-label="Kolor: czarny" style="background:#1a1a1a;"></button><button type="button" class="color-btn" data-color="Czerwony" aria-pressed="false" aria-label="Kolor: czerwony" style="background:#cc2222;"></button><button type="button" class="color-btn" data-color="Zielony" aria-pressed="false" aria-label="Kolor: zielony" style="background:#2d8c4e;"></button><button type="button" class="color-btn" data-color="Niebieski" aria-pressed="false" aria-label="Kolor: niebieski" style="background:#2d5fa8;"></button><button type="button" class="color-btn marble" data-color="Marble" aria-pressed="false" aria-label="Kolor: marmurkowy (Marble)"></button></div>
         </div>
-        <div class="prod-row" style="margin-top:14px;">
-          <span class="prod-price" id="h3Price">40 zł</span>
-          <button class="prod-btn-add" onclick="addProduct('h3')">Do koszyka →</button>
+        <div class="prod-option-group" role="group" aria-labelledby="h3-sl">
+          <span class="prod-option-label" id="h3-sl">Rozmiar</span>
+          <div class="prod-sizes"><button type="button" class="size-btn" data-size="S" aria-pressed="false">S — 40 zł</button><button type="button" class="size-btn" data-size="M" aria-pressed="false">M — 48 zł</button><button type="button" class="size-btn" data-size="L" aria-pressed="false">L — 55 zł</button></div>
         </div>
       </div>
+      <div class="prod-row" style="margin-top:14px;">
+        <span class="prod-price" aria-live="polite">40 zł</span>
+        <button type="button" class="prod-btn-add" data-add aria-label="Dodaj do koszyka: Wazon">Dodaj do koszyka</button>
+      </div>
+      <details class="prod-safety">
+        <summary>Informacje o produkcie i bezpieczeństwie</summary>
+        <p><strong>Producent:</strong> Maksymilian Małota (MAX SPATIAL CRAFT), ul. Mikołaja Reja 5b, 32-400 Myślenice, <a href="mailto:maxspatialcraft@gmail.com">maxspatialcraft@gmail.com</a></p>
+        <p><strong>Produkt:</strong> Wazon — wydruk 3D z tworzywa PLA, wariant wg wybranego koloru i rozmiaru. Kolor gotowego wydruku może nieznacznie różnić się od zdjęcia.</p>
+        <ul>
+          <li>Nie jest zabawką. Przechowuj z dala od małych dzieci.</li>
+          <li>Nie jest przeznaczony do kontaktu z żywnością.</li>
+          <li>PLA mięknie w temperaturze ok. 55–60°C — nie zostawiaj w nagrzanym samochodzie, na słońcu, przy grzejniku ani w zmywarce.</li>
+          <li>Szczelność wydruku nie jest gwarantowana — do wody i żywych kwiatów użyj szklanej lub plastikowej wkładki. Najlepiej do suchych kompozycji.</li>
+          <li>Czyść suchą lub lekko wilgotną ściereczką, bez rozpuszczalników.</li>
+        </ul>
+      </details>
     </div>
-
+  </article>
   </div>
 </section>
 
 <!-- PROCESS -->
 <section class="home-process">
   <div class="sec-hdr">
-    <div class="sec-hdr-left rv"><div class="sec-label">// Jak działamy</div><h2 class="sec-title">Prosty proces<br><em>kompleksowy efekt</em></h2></div>
+    <div class="sec-hdr-left rv"><div class="sec-label">// Jak pracuję</div><h2 class="sec-title">Prosty proces<br><em>kompleksowy efekt</em></h2></div>
   </div>
   <div class="proc-steps">
-    <div class="proc-step rv"><div class="ps-n">01</div><div class="ps-t">Brief & konsultacja</div><div class="ps-d">Omawiamy cel, zakres i termin. Jasno ustalamy co dostarczamy.</div></div>
-    <div class="proc-conn"></div>
-    <div class="proc-step rv rv-1"><div class="ps-n">02</div><div class="ps-t">Projekt & prototyp</div><div class="ps-d">Tworzymy pierwszą wersję — Ty oceniasz i komentujesz.</div></div>
-    <div class="proc-conn"></div>
-    <div class="proc-step rv rv-2"><div class="ps-n">03</div><div class="ps-t">Poprawki & finalizacja</div><div class="ps-d">Dopracowujemy szczegóły. Nielimitowane poprawki w zakresie.</div></div>
-    <div class="proc-conn"></div>
-    <div class="proc-step rv rv-3"><div class="ps-n">04</div><div class="ps-t">Delivery & wsparcie</div><div class="ps-d">Oddajemy projekt. Zostajemy do dyspozycji po wdrożeniu.</div></div>
+    <div class="proc-step rv"><div class="ps-n">01</div><div class="ps-t">Brief & konsultacja</div><div class="ps-d">Omawiamy cel, zakres i termin. Jasno ustalamy, co dostarczam.</div></div>
+    <div class="proc-conn" aria-hidden="true"></div>
+    <div class="proc-step rv rv-1"><div class="ps-n">02</div><div class="ps-t">Projekt & prototyp</div><div class="ps-d">Przygotowuję pierwszą wersję — Ty oceniasz i komentujesz.</div></div>
+    <div class="proc-conn" aria-hidden="true"></div>
+    <div class="proc-step rv rv-2"><div class="ps-n">03</div><div class="ps-t">Poprawki & finalizacja</div><div class="ps-d">Dopracowuję szczegóły. Poprawki w zakresie ustalonym przed startem.</div></div>
+    <div class="proc-conn" aria-hidden="true"></div>
+    <div class="proc-step rv rv-3"><div class="ps-n">04</div><div class="ps-t">Delivery & wsparcie</div><div class="ps-d">Oddaję projekt i pomagam po wdrożeniu — zakres wsparcia ustalamy w umowie.</div></div>
   </div>
 </section>
 
@@ -269,9 +263,9 @@
   <div class="cta-l">
     <div class="cta-tag">Gotowy na współpracę?</div>
     <h2 class="cta-t">Zacznijmy<br>Twój projekt</h2>
-    <a href="#contact" class="btn btn-acc btn-acc lg">Napisz do nas →</a>
+    <a href="#contact" class="btn btn-acc lg">Napisz wiadomość →</a>
   </div>
-  <div class="cta-rings"><div class="cr cr1"></div><div class="cr cr2"></div><div class="cr cr3"></div></div>
+  <div class="cta-rings" aria-hidden="true"><div class="cr cr1"></div><div class="cr cr2"></div><div class="cr cr3"></div></div>
 </div>
 
 <!-- CONTACT -->
@@ -281,162 +275,55 @@
   </div>
   <div class="contact-grid">
     <div class="rv">
-      <div class="ci-item"><div class="ci-l">Email</div><a href="maxspatialcraft@gmail.com" class="ci-v">maxspatialcraft@gmail.com</a></div>
-      <div class="ci-item"><div class="ci-l">Instagram</div><a href="https://www.instagram.com/max_spatial_craft/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGn3rdQOLx7c27-70-cOX7YDWhWg2WUgiqz2Leb4d51TNoYsfnI8nkYDogHGWg_aem_ruKKmUFvis3PPkioE7UEWw" class="ci-v">@maxspatialcraft</a></div>
-      <div class="ci-item"><div class="ci-l">Czas odpowiedzi</div><div class="ci-v">do 24h</div></div>
-      <div class="ci-item"><div class="ci-l">Lokalizacja</div><div class="ci-v">Polska 🇵🇱</div></div>
+      <div class="ci-item"><div class="ci-l">Email</div><a href="mailto:maxspatialcraft@gmail.com" class="ci-v">maxspatialcraft@gmail.com</a></div>
+      <div class="ci-item"><div class="ci-l">Telefon</div><a href="tel:+48508338574" class="ci-v">+48 508 338 574</a></div>
+      <div class="ci-item"><div class="ci-l">Instagram</div><a href="https://www.instagram.com/max_spatial_craft/" class="ci-v" target="_blank" rel="noopener noreferrer">@max_spatial_craft<span class="sr-only"> (otwiera się w nowej karcie)</span></a></div>
+      <div class="ci-item"><div class="ci-l">Lokalizacja</div><div class="ci-v">Myślenice, Polska</div></div>
     </div>
-    <form class="cf-form rv rv-1" id="cf">
+    <form class="cf-form rv rv-1" id="cf" novalidate>
       <div class="cf-row">
-        <div class="cf-group"><label>Imię</label><input type="text" placeholder="Jan Kowalski" required></div>
-        <div class="cf-group"><label>Email</label><input type="email" placeholder="jan@firma.pl" required></div>
+        <div class="cf-group"><label for="cf-name">Imię <span class="req">(wymagane)</span></label><input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required></div>
+        <div class="cf-group"><label for="cf-email">E-mail <span class="req">(wymagane)</span></label><input id="cf-email" name="email" type="email" autocomplete="email" maxlength="150" required></div>
       </div>
-      <div class="cf-group"><label>Usługa</label>
-        <select><option value="">Wybierz usługę...</option><option>Model 3D na zamówienie</option><option>Strona internetowa</option><option>Social Media Management</option><option>Inne</option></select>
+      <div class="cf-group"><label for="cf-service">Usługa</label>
+        <select id="cf-service" name="service"><option value="">Wybierz usługę…</option><option>Model 3D na zamówienie</option><option>Strona internetowa</option><option>Social Media Management</option><option>Inne</option></select>
       </div>
-      <div class="cf-group"><label>Wiadomość</label><textarea placeholder="Opisz swój projekt..." rows="5" required></textarea></div>
+      <div class="cf-group"><label for="cf-msg">Wiadomość <span class="req">(wymagane)</span></label><textarea id="cf-msg" name="message" rows="5" maxlength="5000" required aria-describedby="cf-msg-hint"></textarea><span class="cf-hint" id="cf-msg-hint">Opisz projekt. Nie podawaj danych wrażliwych (np. o zdrowiu).</span></div>
+      <div class="hp" aria-hidden="true"><label for="cf-web">Zostaw puste</label><input id="cf-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <div class="cf-check"><input type="checkbox" id="cf-ack" name="privacyAck" required><label for="cf-ack">Zapoznałem/am się z <a href="polityka-prywatnosci.html">Polityką prywatności</a>. <span class="req">(wymagane)</span></label></div>
+      <p class="cf-info">Administratorem danych jest Maksymilian Małota (MAX SPATIAL CRAFT). Dane z formularza wykorzystuję wyłącznie, by odpowiedzieć na wiadomość i przygotować ofertę (art. 6 ust. 1 lit. b i f RODO). Szczegóły i Twoje prawa: <a href="polityka-prywatnosci.html">Polityka prywatności</a>.</p>
       <button type="submit" class="btn btn-acc">Wyślij wiadomość →</button>
-      <div class="cf-ok" id="cfok">✓ Wiadomość wysłana! Odpiszemy w ciągu 24h.</div>
+      <p class="cf-ok" role="status">✓ Wiadomość wysłana. Odpowiem na podany adres e-mail.</p>
+      <p class="cf-err" role="alert"></p>
     </form>
   </div>
 </section>
 
 
 <!-- FOOTER -->
+</main>
+
 <footer class="footer">
   <div class="ft-top">
-    <div><div class="ft-logo">MSC</div><div class="ft-tag">Studio między ideą a formą.</div></div>
+    <div><div class="ft-logo">MSC</div><div class="ft-tag">Druk 3D i strony WWW — Myślenice.</div></div>
     <div class="ft-nav">
-      <div class="fn-col"><div class="fn-t">Usługi</div><a href="services.html#modeling">Modele 3D</a><a href="services.html#webdev">Strony WWW</a><a href="services.html#social">Social Media</a></div>
-      <div class="fn-col"><div class="fn-t">Studio</div><a href="portfolio.html">Portfolio</a><a href="shop.html">Sklep 3D</a><a href="blog.html">Blog</a><a href="polityka-prywatnosci.html">Polityka prywatności</a></div>
-      <div class="fn-col"><div class="fn-t">Kontakt</div><a href="mailto:maxspatialcraft@gmail.com">Email </a>maxspatialcraft@gmail.com <a href="tel:+48 508 338 574">tel:</a>+48 508 338 574 <a href="social.html">Social Media</a></div>
+      <nav class="fn-col" aria-label="Usługi"><h2 class="fn-t">Usługi</h2><a href="services.html#modeling">Modele 3D</a><a href="services.html#webdev">Strony WWW</a><a href="services.html#social">Social Media</a><a href="portfolio.html">Portfolio</a><a href="shop.html">Sklep 3D</a></nav>
+      <nav class="fn-col" aria-label="Informacje prawne"><h2 class="fn-t">Informacje</h2><a href="regulamin.html">Regulamin</a><a href="zwroty.html">Zwroty i reklamacje</a><a href="polityka-prywatnosci.html">Polityka prywatności</a><a href="cookies.html">Polityka cookies</a></nav>
+      <div class="fn-col"><h2 class="fn-t">Kontakt</h2>
+        <address class="ft-addr">
+          <strong>Maksymilian Małota</strong><br>MAX SPATIAL CRAFT<br>ul. Mikołaja Reja 5b<br>32-400 Myślenice<br>
+          <a href="mailto:maxspatialcraft@gmail.com">maxspatialcraft@gmail.com</a><br>
+          <a href="tel:+48508338574">+48 508 338 574</a>
+        </address>
+        <a href="social.html">Social media</a>
+      </div>
     </div>
   </div>
-  <div class="ft-bot"><span>© 2025 MAX SPATIAL CRAFT. Wszelkie prawa zastrzeżone.</span><span>Made in Poland 🇵🇱</span></div>
+  <div class="ft-bot"><span>© 2025–2026 Maksymilian Małota (MAX SPATIAL CRAFT). Zdjęcia i teksty na stronie są chronione prawem autorskim.</span><span>Polska</span></div>
 </footer>
 
-<!-- CART OVERLAY -->
-<div class="cart-overlay" id="cartOverlay"></div>
-
-<!-- CART SIDEBAR -->
-<div class="cart-sidebar" id="cartSidebar">
-  <div class="cart-hdr">
-    <div style="display:flex;align-items:baseline;gap:10px;">
-      <span class="cart-hdr-title">Koszyk</span>
-      <span class="cart-hdr-count" id="cartCountLabel"></span>
-    </div>
-    <button class="cart-x" id="cartClose">✕</button>
-  </div>
-  <div class="cart-body" id="cartItems">
-    <div class="cart-empty" id="cartEmpty">
-      <div class="ce-num">∅</div>
-      <div class="ce-txt">Koszyk jest pusty</div>
-    </div>
-  </div>
-  <div class="cart-foot" id="cartFoot" style="display:none;">
-    <div class="free-ship-wrap">
-      <div id="freeShippingMsg" class="free-ship-msg">Jeszcze 150 zł do darmowej dostawy</div>
-      <div class="free-ship-track"><div id="freeShippingBar" class="free-ship-fill"></div></div>
-    </div>
-    <div class="cs-rows">
-      <div class="cs-row"><span class="cs-l">Produkty</span><span class="cs-v" id="sidebarSubtotal">0 zł</span></div>
-      <div class="cs-row"><span class="cs-l">Dostawa InPost</span><span class="cs-v" id="shippingCost">15 zł</span></div>
-      <div class="cs-row total"><span class="cs-l">Do zapłaty</span><span class="cs-v big" id="sidebarTotal">0 zł</span></div>
-    </div>
-    <div class="pay-badges">
-      <span class="pb">VISA</span><span class="pb">Mastercard</span>
-    </div>
-    <p class="cart-note">Wysyłka kurierem InPost w ciągu 3 dni roboczych. Tylko Polska 🇵🇱</p>
-    <button class="btn-to-pay" id="btnToPay">Zapłać →</button>
-    <button class="btn-back" id="btnBack">Kontynuuj zakupy</button>
-  </div>
-</div>
-
-<!-- FLOATING CART -->
-<button class="cart-float" id="cartFloat">
-  🛒 Koszyk <span class="cf-badge" id="cfBadge">0</span>
-</button>
-
 <script src="js/main.js"></script>
+<script src="js/catalog.js"></script>
 <script src="js/cart.js"></script>
-<style>
-.prod-options{display:flex;flex-direction:column;gap:12px;margin:14px 0 0;}
-.prod-option-label{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#555;display:block;margin-bottom:7px;}
-.prod-colors{display:flex;gap:8px;flex-wrap:wrap;}
-.color-btn{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:all .2s;outline:none;}
-.color-btn.active{border-color:#d4f000 !important;transform:scale(1.15);}
-.color-btn:hover{transform:scale(1.1);}
-.color-btn.marble{background:linear-gradient(135deg,#e8e8e8 0%,#c0b8b0 30%,#e8e8e8 50%,#b0a8a0 70%,#d8d0c8 100%);}
-.prod-sizes{display:flex;gap:8px;flex-wrap:wrap;}
-.size-btn{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.08em;padding:6px 12px;background:transparent;border:1px solid #2c2c2c;border-radius:2px;color:#888;cursor:pointer;transition:all .2s;}
-.size-btn.active{border-color:#d4f000;color:#d4f000;}
-.size-btn:hover{border-color:#d4f000;color:#d4f000;}
-</style>
-
-<script>
-var homeProducts = {
-  h1: { name: 'Stojak na słuchawki', color: 'Biały', size: 'M', price: 40 },
-  h2: { name: 'Stojak grecki', color: 'Biały', size: 'M', price: 50 },
-  h3: { name: 'Wazon', color: 'Biały', size: 'S', price: 40 },
-};
-
-document.addEventListener('DOMContentLoaded', function() {
-  ['h1','h2','h3'].forEach(function(id) {
-    document.querySelectorAll('#' + id + 'Colors .color-btn').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        document.querySelectorAll('#' + id + 'Colors .color-btn').forEach(function(b){ b.classList.remove('active'); });
-        this.classList.add('active');
-        homeProducts[id].color = this.dataset.color;
-      });
-    });
-    document.querySelectorAll('#' + id + 'Sizes .size-btn').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        document.querySelectorAll('#' + id + 'Sizes .size-btn').forEach(function(b){ b.classList.remove('active'); });
-        this.classList.add('active');
-        homeProducts[id].size  = this.dataset.size;
-        homeProducts[id].price = parseInt(this.dataset.price);
-        var el = document.getElementById(id + 'Price');
-        if(el) el.textContent = homeProducts[id].price + ' zł';
-      });
-    });
-  });
-});
-
-function addProduct(id) {
-  var p    = homeProducts[id];
-  var uid  = id + '-' + p.size + '-' + p.color;
-  var name = p.name + ' ' + p.size + ' — ' + p.color;
-  addToCart(uid, name, p.price);
-}
-</script>
-<script>
-document.getElementById('cf').addEventListener('submit', async function(e) {
-  e.preventDefault();
-  const btn = this.querySelector('button[type=submit]');
-  const ok  = document.getElementById('cfok');
-  btn.textContent = 'Wysyłanie...';
-  btn.disabled = true;
-
-  const inputs = this.querySelectorAll('input,select,textarea');
-  const data = {
-    name:    inputs[0].value,
-    email:   inputs[1].value,
-    service: inputs[2].value,
-    message: inputs[3].value,
-  };
-
-  try {
-    const res  = await fetch('/api/contact', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data) });
-    const json = await res.json();
-    if(json.success) { ok.classList.add('show'); this.reset(); setTimeout(()=>ok.classList.remove('show'),5000); }
-    else alert('Błąd: ' + (json.error || 'Spróbuj ponownie'));
-  } catch(e) {
-    alert('Problem z połączeniem.');
-  }
-
-  btn.textContent = 'Wyślij wiadomość →';
-  btn.disabled = false;
-});
-</script>
 </body>
 </html>

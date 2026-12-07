@@ -3,65 +3,61 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Portfolio — MAX SPATIAL CRAFT</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
-<link rel="shortcut icon" href="./assets/img/logo2.png" type="image/x-icon">
-
+<link rel="icon" href="./assets/img/logo2.png" type="image/png">
 </head>
 <body>
-<div class="cursor" id="cur"></div><div class="cursor-f" id="curf"></div>
-<nav class="nav" id="nav">
-  <a href="index.html" class="nav-logo"><span class="logo-mark">MSC</span><span class="logo-sub">MAX SPATIAL CRAFT</span></a>
+<a class="skip-link" href="#main">Przejdź do treści</a>
+<div class="cursor" id="cur" aria-hidden="true"></div><div class="cursor-f" id="curf" aria-hidden="true"></div>
+<nav class="nav" id="nav" aria-label="Główna nawigacja">
+  <a href="index.html" class="nav-logo" aria-label="MAX SPATIAL CRAFT — strona główna"><span class="logo-mark" aria-hidden="true">MSC</span><span class="logo-sub">MAX SPATIAL CRAFT</span></a>
   <div class="nav-links">
     <a href="index.html" class="nav-link">Home</a><a href="services.html" class="nav-link">Usługi</a>
     <a href="portfolio.html" class="nav-link">Portfolio</a><a href="shop.html" class="nav-link">Sklep 3D</a>
     <a href="blog.html" class="nav-link">Blog</a><a href="social.html" class="nav-link">Social</a>
     <a href="index.html#contact" class="nav-cta">Kontakt →</a>
   </div>
-  <button class="hamburger" id="hbg"><span></span><span></span><span></span></button>
+  <button type="button" class="hamburger" id="hbg" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
 </nav>
-<div class="mob-menu" id="mob">
+<nav class="mob-menu" id="mob" aria-label="Menu mobilne">
   <a href="index.html" class="mob-link">Home</a><a href="services.html" class="mob-link">Usługi</a>
   <a href="portfolio.html" class="mob-link">Portfolio</a><a href="shop.html" class="mob-link">Sklep 3D</a>
   <a href="blog.html" class="mob-link">Blog</a><a href="social.html" class="mob-link">Social</a>
   <a href="index.html#contact" class="mob-link">Kontakt</a>
-</div>
+</nav>
+<main id="main">
 
 <section class="page-hero">
   <div class="page-hero-grid"></div>
-  <div class="ph-label">// Nasze realizacje</div>
+  <div class="ph-label">// Realizacje</div>
   <h1 class="ph-title">PORT<em>FOLIO</em></h1>
-  <p class="ph-desc">Strony internetowe, modele 3D i gadżety dla restauracji, sklepów, hoteli i salonów. Każdy projekt tworzony indywidualnie — zero szablonów.</p>
+  <p class="ph-desc">Wybrane realizacje: strony internetowe oraz modele i wydruki 3D dla lokalnych firm. Każdy projekt tworzony indywidualnie.</p>
 </section>
 
-<div class="port-filters">
-  <button class="f-btn active" data-filter="all">Wszystkie</button>
-  <button class="f-btn" data-filter="www">Strony WWW</button>
-  <button class="f-btn" data-filter="3d">Modele 3D</button>
-  <button class="f-btn" data-filter="restauracja">Restauracje</button>
-  <button class="f-btn" data-filter="sklep">Sklepy</button>
-  <button class="f-btn" data-filter="hotel">Hotel</button>
-  <button class="f-btn" data-filter="uslugi">Usługi</button>
+<div class="port-filters" role="group" aria-label="Filtruj realizacje">
+  <button type="button" class="f-btn active" data-filter="all" aria-pressed="true">Wszystkie</button>
+  <button type="button" class="f-btn" data-filter="www" aria-pressed="false">Strony WWW</button>
+  <button type="button" class="f-btn" data-filter="3d" aria-pressed="false">Modele 3D</button>
+  <button type="button" class="f-btn" data-filter="restauracja" aria-pressed="false">Restauracje</button>
 </div>
 
 <div class="port-full-grid">
 
-  <!-- Trattoria — featured -->
-  <div class="port-detail-card port-featured pdc-rest rv" data-cat="www restauracja">
+  <div class="port-detail-card port-featured pdc-rest rv" data-cat="www">
     <div class="pd-visual">
-      <div class="pd-overlay"></div>
+      <div class="pd-overlay" aria-hidden="true"></div>
       <div class="pd-browser">
-       <img src="./assets/img/Zrzut ekranu 2026-05-12 214357.png" alt="">
+       <img src="./assets/img/Zrzut ekranu 2026-05-12 214357.png" alt="Zrzut ekranu strony internetowej CNTI Myślenice (kliknij, aby powiększyć)" loading="lazy">
       </div>
     </div>
     <div class="pd-info">
       <div class="pd-tags">
-        <span class="pd-tag acc">Strona Biznesowa</span><span class="pd-tag">Strona WWW</span><span class="pd-tag">wizytówka firmy/portfolio</span><span class="pd-tag">Formularz kontaktowy</span><span class="pd-tag">SEO</span>
+        <span class="pd-tag acc">Strona Biznesowa</span><span class="pd-tag">Strona WWW</span><span class="pd-tag">Wizytówka firmy / portfolio</span><span class="pd-tag">Formularz kontaktowy</span><span class="pd-tag">SEO</span>
       </div>
-      <div class="pd-name">CNTI - Centrum nowoczesnych technik instalacyjnych</div>
-      <div class="pd-desc">Zawansowana Strona biznesowa z portfoliem cerftyfikatami realiacjami oraz usługami zrobiony w prosty oraz elegancki sposób</div>
-      <a href="https://www.cnti-myslenice.com/" class="pd-arrow">Zobacz projekt →</a>
+      <h2 class="pd-name">CNTI — Centrum Nowoczesnych Technik Instalacyjnych</h2>
+      <div class="pd-desc">Strona firmowa z ofertą usług, realizacjami, certyfikatami i formularzem kontaktowym — w prostej, eleganckiej formie.</div>
+      <a href="https://www.cnti-myslenice.com/" class="pd-arrow" target="_blank" rel="noopener noreferrer">Zobacz stronę CNTI →<span class="sr-only"> (otwiera się w nowej karcie)</span></a>
     </div>
   </div>
 
@@ -75,14 +71,14 @@
   <div class="port-detail-card rv" data-cat="3d restauracja" style="border-color:rgba(180,90,20,.2);">
     <div class="pd-visual" style="background:linear-gradient(135deg,#1a0a00,#0a0500);">
       <div style="display:flex;gap:14px;z-index:2;position:relative;">
-    <img src="./assets/img/IMG_9153.JPG" style="width: 800px;" style="height: auto;"  alt="">
+    <img src="./assets/img/IMG_9153.JPG" style="width:100%;height:auto;" alt="Czarne serwetniki z logo pizzerii ZIO wydrukowane w 3D, z trójkątem w barwach Włoch" loading="lazy">
       </div>
     </div>
     <div class="pd-info">
       <div class="pd-tags"><span class="pd-tag acc">Druk 3D</span><span class="pd-tag">Restauracja</span><span class="pd-tag">Gadżet</span><span class="pd-tag">Branding</span></div>
-      <div class="pd-name">Przyprawnik / Serwetnik - ZIO PIZZA MYŚLENICE</div>
-      <div class="pd-desc">Zestaw  numerów stolików z logo restauracji na Indywidualnie zaprojektowanym serwatniku/przyprawniku z logiem restaurcji. </div>
-      <a href="https://www.instagram.com/p/DXn_-gEDAXW/" class="pd-arrow">Zobacz →</a>
+      <h2 class="pd-name">Serwetnik / przyprawnik — Zio Pizza Myślenice</h2>
+      <div class="pd-desc">Zestaw numerów stolików na indywidualnie zaprojektowanym serwetniku / przyprawniku z logo restauracji.</div>
+      <a href="https://www.instagram.com/p/DXn_-gEDAXW/" class="pd-arrow" target="_blank" rel="noopener noreferrer">Zobacz post na Instagramie →<span class="sr-only"> (otwiera się w nowej karcie)</span></a>
     </div>
   </div>
 
@@ -94,31 +90,40 @@
       <div class="cta-l">
         <div class="cta-tag">Masz projekt dla swojego lokalu?</div>
         <h2 class="cta-t">Zamów<br>wycenę</h2>
-        <a href="index.html#contact" class="btn btn-acc btn-acc lg">Skontaktuj się →</a>
+        <a href="index.html#contact" class="btn btn-acc lg">Zapytaj o wycenę →</a>
       </div>
-      <div class="cta-rings"><div class="cr cr1"></div><div class="cr cr2"></div><div class="cr cr3"></div></div>
+      <div class="cta-rings" aria-hidden="true"><div class="cr cr1"></div><div class="cr cr2"></div><div class="cr cr3"></div></div>
     </div>
   </div>
 
 </div>
 
-<div class="image-modal" id="imageModal" aria-hidden="true">
+<div class="image-modal" id="imageModal" role="dialog" aria-modal="true" aria-label="Powiększony obraz" hidden>
   <div class="image-modal-content">
-    <button class="image-modal-close" id="imageModalClose" aria-label="Zamknij">×</button>
-    <img id="imageModalImg" src="" alt="">
+    <button type="button" class="image-modal-close" id="imageModalClose" aria-label="Zamknij podgląd">×</button>
+    <img id="imageModalImg" alt="">
   </div>
 </div>
+
+</main>
 
 <footer class="footer">
   <div class="ft-top">
-    <div><div class="ft-logo">MSC</div><div class="ft-tag">Studio między ideą a formą.</div></div>
+    <div><div class="ft-logo">MSC</div><div class="ft-tag">Druk 3D i strony WWW — Myślenice.</div></div>
     <div class="ft-nav">
-      <div class="fn-col"><div class="fn-t">Usługi</div><a href="services.html#modeling">Modele 3D</a><a href="services.html#webdev">Strony WWW</a><a href="services.html#social">Social Media</a></div>
-      <div class="fn-col"><div class="fn-t">Studio</div><a href="portfolio.html">Portfolio</a><a href="shop.html">Sklep 3D</a><a href="blog.html">Blog</a><a href="polityka-prywatnosci.html">Polityka prywatności</a></div>
-      <div class="fn-col"><div class="fn-t">Kontakt</div><a href="mailto:maxspatialcraft@gmail.com">Email </a>maxspatialcraft@gmail.com <a href="tel:+48 508 338 574">tel:</a>+48 508 338 574 <a href="social.html">Social Media</a></div>
+      <nav class="fn-col" aria-label="Usługi"><h2 class="fn-t">Usługi</h2><a href="services.html#modeling">Modele 3D</a><a href="services.html#webdev">Strony WWW</a><a href="services.html#social">Social Media</a><a href="portfolio.html">Portfolio</a><a href="shop.html">Sklep 3D</a></nav>
+      <nav class="fn-col" aria-label="Informacje prawne"><h2 class="fn-t">Informacje</h2><a href="regulamin.html">Regulamin</a><a href="zwroty.html">Zwroty i reklamacje</a><a href="polityka-prywatnosci.html">Polityka prywatności</a><a href="cookies.html">Polityka cookies</a></nav>
+      <div class="fn-col"><h2 class="fn-t">Kontakt</h2>
+        <address class="ft-addr">
+          <strong>Maksymilian Małota</strong><br>MAX SPATIAL CRAFT<br>ul. Mikołaja Reja 5b<br>32-400 Myślenice<br>
+          <a href="mailto:maxspatialcraft@gmail.com">maxspatialcraft@gmail.com</a><br>
+          <a href="tel:+48508338574">+48 508 338 574</a>
+        </address>
+        <a href="social.html">Social media</a>
+      </div>
     </div>
   </div>
-  <div class="ft-bot"><span>© 2025 MAX SPATIAL CRAFT.</span><span>Made in Poland 🇵🇱</span></div>
+  <div class="ft-bot"><span>© 2025–2026 Maksymilian Małota (MAX SPATIAL CRAFT). Zdjęcia i teksty na stronie są chronione prawem autorskim.</span><span>Polska</span></div>
 </footer>
 <script src="js/main.js"></script>
 <script src="js/filters.js"></script>

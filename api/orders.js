@@ -15,7 +15,10 @@ module.exports = async function handler(req, res) {
     || (req.headers['token'] || '').trim()
     || ((req.query && req.query.token) || '').trim();
 
-  if (receivedToken !== process.env.FURGONETKA_TOKEN) {
+  // Odrzuć, jeśli token nie jest ustawiony w Vercel albo się nie zgadza (porównanie odporne na timing).
+  const expected = process.env.FURGONETKA_TOKEN || '';
+  const a = Buffer.from(receivedToken), b = Buffer.from(expected);
+  if (!expected || a.length !== b.length || !require('crypto').timingSafeEqual(a, b)) {
     return res.status(401).json({ error: 'Unauthorized' });
   }
 
@@ -67,7 +70,7 @@ module.exports = async function handler(req, res) {
 
     } catch (err) {
       console.error('Orders error:', err.message);
-      return res.status(500).json({ error: err.message });
+      return res.status(500).json({ error: 'Server error' });
     }
   }
 
