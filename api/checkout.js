@@ -57,7 +57,7 @@ module.exports = async function handler(req, res) {
 
   try {
     const session = await stripe.checkout.sessions.create({
-      payment_method_types: ['card'],
+      payment_method_types: ['card', 'blik'],
       line_items: lines.map(function (l) { return l.stripe; }),
       mode: 'payment',
       locale: 'pl',

@@ -49,7 +49,7 @@
             '<div class="cs-row"><span class="cs-l">Dostawa (' + C.shipping.carrier + ')</span><span class="cs-v" id="shippingCost"></span></div>' +
             '<div class="cs-row total"><span class="cs-l">Do zapłaty (cena końcowa)</span><span class="cs-v big" id="sidebarTotal">0 zł</span></div>' +
           '</div>' +
-          '<p class="cart-note">Płatność kartą przez Stripe. Wysyłka w ciągu ' + C.dispatchDays + ' dni roboczych od zaksięgowania płatności, ' + C.shipping.carrier + ', tylko na terenie Polski. Darmowa dostawa od ' + FREE_FROM + ' zł. ' +
+          '<p class="cart-note">Płatność kartą lub BLIK-iem przez Stripe. Wysyłka w ciągu ' + C.dispatchDays + ' dni roboczych od zaksięgowania płatności, ' + C.shipping.carrier + ', tylko na terenie Polski. Darmowa dostawa od ' + FREE_FROM + ' zł. ' +
           'Masz 14 dni na odstąpienie od umowy — <a href="zwroty.html">zasady zwrotów</a>.</p>' +
           '<div class="cart-terms"><input type="checkbox" id="termsAck"> <label for="termsAck">Akceptuję <a href="regulamin.html" target="_blank" rel="noopener">Regulamin</a> i zapoznałem/am się z <a href="polityka-prywatnosci.html" target="_blank" rel="noopener">Polityką prywatności</a>. <span class="req">(wymagane)</span></label></div>' +
           '<p class="cart-err" id="termsErr" role="alert"></p>' +
