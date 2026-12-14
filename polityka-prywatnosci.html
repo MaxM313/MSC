@@ -75,7 +75,7 @@
   <table>
     <thead><tr><th scope="col">Sytuacja</th><th scope="col">Dane</th><th scope="col">Cel i podstawa prawna (RODO)</th><th scope="col">Jak długo</th></tr></thead>
     <tbody>
-      <tr><td>Zakup w Sklepie 3D</td><td>imię i nazwisko, adres dostawy, e-mail, telefon (jeśli podasz), zamówione produkty, kwota, status płatności</td><td>zawarcie i wykonanie umowy — art. 6 ust. 1 lit. b; obowiązki podatkowe i rachunkowe — art. 6 ust. 1 lit. c; obsługa reklamacji i ewentualnych roszczeń — art. 6 ust. 1 lit. f</td><td>przez okres wymagany przepisami podatkowymi (5 lat od końca roku podatkowego), a w zakresie roszczeń — do upływu ich przedawnienia</td></tr>
+      <tr><td>Zakup w Sklepie 3D</td><td>imię i nazwisko, adres dostawy albo kod wybranego Paczkomatu, e-mail, telefon (przy Paczkomacie wymagany), zamówione produkty, kwota, status płatności</td><td>zawarcie i wykonanie umowy — art. 6 ust. 1 lit. b; obowiązki podatkowe i rachunkowe — art. 6 ust. 1 lit. c; obsługa reklamacji i ewentualnych roszczeń — art. 6 ust. 1 lit. f</td><td>przez okres wymagany przepisami podatkowymi (5 lat od końca roku podatkowego), a w zakresie roszczeń — do upływu ich przedawnienia</td></tr>
       <tr><td>Formularz kontaktowy lub e-mail</td><td>imię, e-mail, treść wiadomości; dobrowolnie: telefon, nazwa firmy, rodzaj usługi, budżet, termin</td><td>odpowiedź na zapytanie i przygotowanie oferty — art. 6 ust. 1 lit. b (działania przed zawarciem umowy) oraz lit. f (prawnie uzasadniony interes: prowadzenie korespondencji)</td><td>do zakończenia sprawy; jeśli nie dojdzie do umowy — nie dłużej niż 12 miesięcy od ostatniego kontaktu</td></tr>
       <tr><td>Realizacja usługi (projekt 3D, strona WWW, social media)</td><td>dane kontaktowe, dane rozliczeniowe, materiały przekazane do projektu</td><td>wykonanie umowy — art. 6 ust. 1 lit. b; obowiązki podatkowe — lit. c; roszczenia — lit. f</td><td>jak przy zakupie w Sklepie 3D</td></tr>
       <tr><td>Przeglądanie strony</td><td>adres IP, data i godzina, typ przeglądarki (logi serwera)</td><td>bezpieczeństwo i diagnostyka serwisu — art. 6 ust. 1 lit. f</td><td>zgodnie z ustawieniami hostingu (Vercel), zwykle kilka dni</td></tr>
@@ -86,7 +86,8 @@
   <h2>§3. Kto jeszcze ma dostęp do danych</h2>
   <ul>
     <li><strong>Stripe Payments Europe, Limited</strong> (Irlandia) — obsługa płatności kartą i BLIK-iem. W zakresie przeciwdziałania oszustwom i obowiązków finansowych Stripe działa jako odrębny administrator — zob. polityka prywatności Stripe.</li>
-    <li><strong>Furgonetka</strong> i <strong>InPost</strong> — przygotowanie i doręczenie przesyłki (imię i nazwisko, adres, telefon, e-mail).</li>
+    <li><strong>Furgonetka</strong> i <strong>InPost</strong> — przygotowanie i doręczenie przesyłki (imię i nazwisko, adres lub kod Paczkomatu, telefon, e-mail).</li>
+    <li><strong>InPost</strong> — mapa wyboru Paczkomatu. Ładuje się z serwera InPost dopiero po kliknięciu „Wybierz Paczkomat” w koszyku; wtedy InPost otrzymuje m.in. Twój adres IP. Jeśli nie wybierasz Paczkomatu, strona nie łączy się z InPost.</li>
     <li><strong>Google</strong> (usługa Gmail) — skrzynka e-mail, do której trafiają wiadomości z formularza i korespondencja.</li>
     <li><strong>Vercel Inc.</strong> (USA) — hosting serwisu i funkcji obsługujących formularz i płatności.</li>
     <li>Biuro rachunkowe lub doradca podatkowy — jeżeli Administrator z nich korzysta — w zakresie niezbędnym do rozliczeń.</li>

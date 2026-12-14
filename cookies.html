@@ -68,7 +68,7 @@
   <div class="legal-meta">Obowiązuje od: 7 grudnia 2026</div>
 
   <h2>Czy ta strona wymaga zgody na cookies?</h2>
-  <p><strong>Nie.</strong> Serwis nie używa analitycznych, reklamowych ani śledzących plików cookies i nie osadza treści z zewnętrznych serwisów (np. filmów YouTube, wpisów z Instagrama, map Google). Dlatego nie wyświetlamy banera zgody.</p>
+  <p><strong>Nie.</strong> Serwis nie używa analitycznych, reklamowych ani śledzących plików cookies i nie osadza treści z zewnętrznych serwisów (np. filmów YouTube, wpisów z Instagrama, map Google). Jedyny wyjątek to mapa Paczkomatów InPost, którą ładujemy dopiero wtedy, gdy sam/a klikniesz „Wybierz Paczkomat” w koszyku. Dlatego nie wyświetlamy banera zgody.</p>
   <p>Zgodnie z art. 399 ustawy – Prawo komunikacji elektronicznej zgoda nie jest wymagana na zapisywanie informacji, które jest niezbędne do świadczenia usługi, o którą użytkownik wyraźnie prosi — tutaj: działania koszyka.</p>
 
   <h2>Co zapisujemy na Twoim urządzeniu</h2>
@@ -76,12 +76,14 @@
     <thead><tr><th scope="col">Nazwa</th><th scope="col">Rodzaj</th><th scope="col">Cel</th><th scope="col">Czas przechowywania</th></tr></thead>
     <tbody>
       <tr><td>msc-cart</td><td>pamięć lokalna przeglądarki (localStorage), własna</td><td>Zapamiętuje zawartość koszyka (produkt, kolor, rozmiar, ilość). Nie zawiera danych osobowych i nie jest wysyłana na serwer, dopóki nie przejdziesz do płatności.</td><td>Do opłacenia zamówienia, usunięcia produktów z koszyka lub wyczyszczenia danych przeglądarki.</td></tr>
+      <tr><td>msc-delivery</td><td>pamięć lokalna przeglądarki (localStorage), własna</td><td>Zapamiętuje wybraną metodę dostawy i kod wybranego Paczkomatu, żeby nie trzeba było wybierać go ponownie.</td><td>Do zmiany wyboru lub wyczyszczenia danych przeglądarki.</td></tr>
     </tbody>
   </table>
 
   <h2>Usługi zewnętrzne</h2>
   <ul>
     <li><strong>Stripe</strong> — po kliknięciu „Przejdź do płatności” zostajesz przekierowany/a na stronę checkout.stripe.com. Stripe może tam stosować własne pliki cookies niezbędne do bezpiecznej płatności i zapobiegania oszustwom, zgodnie z polityką Stripe.</li>
+    <li><strong>Mapa Paczkomatów (InPost)</strong> — ładuje się z serwera geowidget.inpost.pl dopiero po kliknięciu „Wybierz Paczkomat”. InPost otrzymuje wtedy m.in. Twój adres IP i może zapisać na Twoim urządzeniu dane potrzebne do działania mapy (np. wybrany język), zgodnie ze swoją polityką prywatności.</li>
     <li><strong>Czcionki</strong> są hostowane na naszym serwerze — przeglądanie strony nie łączy się z serwerami Google.</li>
     <li><strong>Linki do Instagrama, TikToka i Facebooka</strong> są zwykłymi odnośnikami. Te serwisy zapisują swoje cookies dopiero po wejściu na ich strony.</li>
     <li><strong>Hosting (Vercel)</strong> zapisuje techniczne logi serwera (m.in. adres IP) w celach bezpieczeństwa — bez użycia cookies. Szczegóły: <a href="polityka-prywatnosci.html">Polityka prywatności</a>.</li>

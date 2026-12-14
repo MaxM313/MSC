@@ -39,6 +39,10 @@ module.exports = async function handler(req, res) {
         const shipping = session.shipping_details || {};
         const address  = (shipping && shipping.address) || {};
         const customer = session.customer_details || {};
+        const meta     = session.metadata || {};
+        const method   = meta.delivery_method || 'kurier';
+        const recipientField = (session.custom_fields || []).filter(f => f.key === 'odbiorca')[0];
+        const recipient = (recipientField && recipientField.text && recipientField.text.value) || '';
 
         return {
           id: session.id,
@@ -47,7 +51,9 @@ module.exports = async function handler(req, res) {
           currency: (session.currency || 'pln').toUpperCase(),
           total: ((session.amount_total || 0) / 100).toFixed(2),
           delivery: {
-            name:     shipping.name || customer.name || '',
+            method:   method,                               // 'kurier' albo 'paczkomat'
+            point:    method === 'paczkomat' ? (meta.paczkomat || '') : '', // kod Paczkomatu InPost
+            name:     shipping.name || recipient || customer.name || '',
             street:   address.line1 || '',
             city:     address.city || '',
             postcode: address.postal_code || '',
@@ -55,7 +61,8 @@ module.exports = async function handler(req, res) {
             phone:    customer.phone || '',
             email:    customer.email || '',
           },
-          products: items.map(item => ({
+          // Pozycja „Dostawa: …” to koszt wysyłki, nie produkt do spakowania.
+          products: items.filter(item => !/^Dostawa: /.test(item.description || '')).map(item => ({
             name:     item.description || '',
             quantity: item.quantity || 1,
             price:    ((item.amount_total || 0) / 100 / (item.quantity || 1)).toFixed(2),

@@ -31,7 +31,7 @@ function buildLineItems(items) {
           currency: 'pln',
           product_data: {
             name: product.name + ' ' + item.size + ' — ' + item.color,
-            description: 'Wydruk 3D (' + product.material + '), wysyłka ' + CATALOG.shipping.carrier,
+            description: 'Wydruk 3D (' + product.material + '), wysyłka InPost',
           },
           unit_amount: Math.round(price * 100),
         },
@@ -41,56 +41,113 @@ function buildLineItems(items) {
   });
 }
 
+// Metoda dostawy z koszyka: { method: 'kurier' } albo { method: 'paczkomat', point: 'MYS01M' }.
+// Brak pola = kurier (zgodność ze starszą wersją koszyka zapisaną w przeglądarce).
+function resolveDelivery(raw, subtotal) {
+  const d = raw || {};
+  const method = d.method === undefined ? 'kurier' : d.method;
+  if (typeof method !== 'string' || !CATALOG.deliveryAvailable(method)) {
+    throw new Error('Wybrana metoda dostawy jest niedostępna.');
+  }
+  let point = null;
+  if (method === 'paczkomat') {
+    point = CATALOG.normalizePoint(d.point);
+    if (!point) throw new Error('Wybierz Paczkomat, do którego mamy wysłać paczkę.');
+  }
+  return {
+    method: method,
+    label: CATALOG.shipping.methods[method].label,
+    point: point,
+    cost: CATALOG.shippingCost(method, subtotal),
+  };
+}
+
+function buildSessionParams(lines, delivery, baseUrl) {
+  const deliveryName = delivery.point ? delivery.label + ' ' + delivery.point : delivery.label;
+  const params = {
+    payment_method_types: ['card', 'blik'],
+    line_items: lines.map(function (l) { return l.stripe; }),
+    mode: 'payment',
+    locale: 'pl',
+    custom_text: {
+      submit: {
+        message: (delivery.point ? 'Dostawa do Paczkomatu ' + delivery.point + '. ' : '') +
+          'Klikając „Zapłać”, składasz zamówienie z obowiązkiem zapłaty i akceptujesz Regulamin: ' +
+          baseUrl + '/regulamin.html. Prawo odstąpienia: ' + baseUrl + '/zwroty.html',
+      },
+    },
+    success_url: baseUrl + '/success.html?session_id={CHECKOUT_SESSION_ID}',
+    cancel_url: baseUrl + '/shop.html?cancelled=true',
+    metadata: {
+      type: 'physical_product',
+      terms_accepted: 'regulamin.html', // klient zaznaczył akceptację w koszyku przed przekierowaniem
+      delivery_method: delivery.method,
+      items: JSON.stringify(lines.map(function (l) { return l.stripe.price_data.product_data.name + ' x' + l.qty; })).slice(0, 500),
+    },
+    payment_intent_data: { description: 'MSC — ' + deliveryName },
+  };
+
+  if (delivery.method === 'kurier') {
+    // Bez zmian względem wcześniejszej wersji: adres zbiera Stripe, dostawa jako opcja wysyłki.
+    params.shipping_address_collection = { allowed_countries: CATALOG.shipping.countries };
+    params.shipping_options = [
+      {
+        shipping_rate_data: {
+          type: 'fixed_amount',
+          fixed_amount: { amount: Math.round(delivery.cost * 100), currency: 'pln' },
+          display_name: delivery.cost === 0 ? 'Darmowa dostawa — ' + delivery.label : delivery.label,
+          delivery_estimate: {
+            // wysyłka do X dni roboczych + zwykle 1–2 dni doręczenia
+            minimum: { unit: 'business_day', value: 1 },
+            maximum: { unit: 'business_day', value: CATALOG.dispatchDays + 2 },
+          },
+        },
+      },
+    ];
+  } else {
+    // Paczkomat: adres domowy niepotrzebny. InPost wymaga imienia i nazwiska, telefonu i e-maila odbiorcy
+    // (e-mail Stripe zbiera zawsze). Koszt dostawy to osobna pozycja, żeby kod Paczkomatu był widoczny w zamówieniu.
+    params.metadata.paczkomat = delivery.point;
+    params.phone_number_collection = { enabled: true };
+    params.custom_fields = [
+      {
+        key: 'odbiorca',
+        label: { type: 'custom', custom: 'Imię i nazwisko odbiorcy' },
+        type: 'text',
+        text: { minimum_length: 3, maximum_length: 100 },
+      },
+    ];
+    if (delivery.cost > 0) {
+      params.line_items.push({
+        price_data: {
+          currency: 'pln',
+          product_data: { name: 'Dostawa: ' + deliveryName },
+          unit_amount: Math.round(delivery.cost * 100),
+        },
+        quantity: 1,
+      });
+    }
+  }
+  return params;
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
-  let lines;
+  const body = req.body || {};
+  let lines, delivery;
   try {
-    lines = buildLineItems((req.body || {}).items);
+    lines = buildLineItems(body.items);
+    const subtotal = lines.reduce(function (s, l) { return s + l.unitPrice * l.qty; }, 0);
+    delivery = resolveDelivery(body.delivery, subtotal);
   } catch (e) {
     return res.status(400).json({ error: e.message });
   }
 
-  const subtotal = lines.reduce(function (s, l) { return s + l.unitPrice * l.qty; }, 0);
-  const shippingCents = subtotal >= CATALOG.shipping.freeFrom ? 0 : Math.round(CATALOG.shipping.cost * 100);
   const baseUrl = process.env.NEXT_PUBLIC_URL || 'http://localhost:3000';
 
   try {
-    const session = await stripe.checkout.sessions.create({
-      payment_method_types: ['card', 'blik'],
-      line_items: lines.map(function (l) { return l.stripe; }),
-      mode: 'payment',
-      locale: 'pl',
-      shipping_address_collection: { allowed_countries: CATALOG.shipping.countries },
-      shipping_options: [
-        {
-          shipping_rate_data: {
-            type: 'fixed_amount',
-            fixed_amount: { amount: shippingCents, currency: 'pln' },
-            display_name: shippingCents === 0 ? 'Darmowa dostawa — ' + CATALOG.shipping.carrier : CATALOG.shipping.carrier,
-            delivery_estimate: {
-              // wysyłka do X dni roboczych + zwykle 1–2 dni doręczenia
-              minimum: { unit: 'business_day', value: 1 },
-              maximum: { unit: 'business_day', value: CATALOG.dispatchDays + 2 },
-            },
-          },
-        },
-      ],
-      custom_text: {
-        submit: {
-          message: 'Klikając „Zapłać”, składasz zamówienie z obowiązkiem zapłaty i akceptujesz Regulamin: ' +
-            baseUrl + '/regulamin.html. Prawo odstąpienia: ' + baseUrl + '/zwroty.html',
-        },
-      },
-      success_url: baseUrl + '/success.html?session_id={CHECKOUT_SESSION_ID}',
-      cancel_url: baseUrl + '/shop.html?cancelled=true',
-      metadata: {
-        type: 'physical_product',
-        terms_accepted: 'regulamin.html', // klient zaznaczył akceptację w koszyku przed przekierowaniem
-        items: JSON.stringify(lines.map(function (l) { return l.stripe.price_data.product_data.name + ' x' + l.qty; })).slice(0, 500),
-      },
-    });
-
+    const session = await stripe.checkout.sessions.create(buildSessionParams(lines, delivery, baseUrl));
     return res.status(200).json({ url: session.url });
   } catch (err) {
     console.error('Stripe error:', err.message);
@@ -99,3 +156,5 @@ module.exports = async function handler(req, res) {
 };
 
 module.exports.buildLineItems = buildLineItems;
+module.exports.resolveDelivery = resolveDelivery;
+module.exports.buildSessionParams = buildSessionParams;
